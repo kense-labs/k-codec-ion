@@ -1,4 +1,4 @@
-namespace core;
+namespace codec_ion_core;
 
 import std;
 

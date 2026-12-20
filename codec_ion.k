@@ -1,7 +1,7 @@
 namespace codec_ion;
 
 import std;
-import .internal.core;
+import .internal.codec_ion_core;
 
 struct IonValue {
     type_code:   i64  = 0,
@@ -19,7 +19,7 @@ fn ion_diagnostic(rc: i64) -> const u8[:] {
 
 fn read_ion(buf: const u8[:], out: IonValue&) -> i64 {
     out = IonValue { .. };
-    if !core::has_ivm(buf) {
+    if !codec_ion_core::has_ivm(buf) {
         return 1;
     }
     if buf.len < 5 {

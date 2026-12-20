@@ -2,7 +2,7 @@
   "scope": "Amazon Ion 二进制版本标记 (IVM 0xE0 0x01 0x00 0xEA) 与类型描述符解码，解析高 4 位类型码、低 4 位长度/空标志与边界校验。",
   "domain": "覆盖合法/非法 IVM 头、类型码 0..15、空值标志 0x0f 与截断载荷共 32 组样本。",
   "mutant": [
-    "if !core::has_ivm(buf) {",
-    "if !core::has_ivm(buf) && false {"
+    "if !codec_ion_core::has_ivm(buf) {",
+    "if !codec_ion_core::has_ivm(buf) && false {"
   ]
 }
