@@ -1,6 +1,6 @@
 # k-codec-ion
 
-K0275 · 富类型文档 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0275 · 富类型文档 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 Amazon Ion 二进制版本标记 (IVM 0xE0 0x01 0x00 0xEA) 与类型描述符解码，解析高 4 位类型码、低 4 位长度/空标志与边界校验。
 
@@ -11,7 +11,7 @@ Amazon Ion 二进制版本标记 (IVM 0xE0 0x01 0x00 0xEA) 与类型描述符解
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import codec_ion;`：
 
 ```sh
-k add kense-labs/k-codec-ion --version "^0.1.0"
+k add kense-labs/k-codec-ion --version "^0.1.1"
 k lock
 k audit
 ```
