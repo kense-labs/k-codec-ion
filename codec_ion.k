@@ -10,14 +10,14 @@ struct IonValue {
     payload_off: i64  = 0,
 }
 
-fn ion_diagnostic(rc: i64) -> const u8[:] {
+inline fn ion_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_ivm_header"; }
     if rc == 2 { return "reserved_type_code"; }
     return "truncated_payload";
 }
 
-fn read_ion(buf: const u8[:], out: IonValue&) -> i64 {
+inline fn read_ion(buf: const u8[:], out: IonValue&) -> i64 {
     out = IonValue { .. };
     if !codec_ion_core::has_ivm(buf) {
         return 1;
