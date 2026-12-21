@@ -2,6 +2,11 @@
 
 All notable changes to `k-codec-ion` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-22
+
+### Added
+- Added `has_ivm`, `read_ion_at`, `write_ivm`, `write_ion_null`, and `write_ion_value`.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

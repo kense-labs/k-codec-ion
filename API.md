@@ -3,8 +3,13 @@
 建议导入名为 `codec_ion`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-read_ion(input, options) -> Result
-ion_diagnostic(error) -> Diagnostic
+read_ion(buf: const u8[:], out: IonValue&) -> i64
+read_ion_at(buf: const u8[:], offset: i64, out: IonValue&, next_off: i64&) -> i64
+has_ivm(buf: const u8[:]) -> bool
+write_ivm(out: u8[>..]&)
+write_ion_null(type_code: i64, out: u8[>..]&) -> bool
+write_ion_value(type_code: i64, payload: const u8[:], out: u8[>..]&) -> bool
+ion_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |

@@ -35,4 +35,15 @@ fn main() {
             }
         }
     }
+    var stream: u8[>..] = [];
+    codec_ion::write_ivm(stream);
+    let s: u8[3] = [105, 111, 110];
+    let w1 = codec_ion::write_ion_value(8, s, stream);
+    let w2 = codec_ion::write_ion_null(2, stream);
+    var v1 = codec_ion::IonValue { .. };
+    var v2 = codec_ion::IonValue { .. };
+    var next_off: i64 = 0;
+    let r1 = codec_ion::read_ion_at(stream[..], 4, v1, next_off);
+    let r2 = codec_ion::read_ion_at(stream[..], next_off, v2, next_off);
+    law(idx, true, codec_ion::has_ivm(stream[..]) && w1 && w2 && r1 == 0 && r2 == 0, v1.payload_len == 3 && v2.is_null && next_off == 9);
 }

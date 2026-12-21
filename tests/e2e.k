@@ -5,6 +5,7 @@ fn main() {
     var v = codec_ion::IonValue { .. };
     // IVM + UTF-8 string (type 8, len 3) "ion"
     let good: u8[8] = [0xe0, 0x01, 0x00, 0xea, 0x83, 105, 111, 110];
+    assert(codec_ion::has_ivm(good));
     assert(codec_ion::read_ion(good, v) == 0 && v.type_code == 8 && !v.is_null && v.payload_len == 3);
 
     // Null int (type 2, ln 15)
@@ -27,5 +28,16 @@ fn main() {
     assert(codec_ion::read_ion(short_p, v) == 3);
     assert(codec_ion::ion_diagnostic(2) == "reserved_type_code");
     assert(codec_ion::ion_diagnostic(3) == "truncated_payload");
+
+    // New APIs: write_ivm, write_ion_value, write_ion_null, read_ion_at
+    var stream: u8[>..] = [];
+    codec_ion::write_ivm(stream);
+    let s: u8[3] = [105, 111, 110];
+    assert(codec_ion::write_ion_value(8, s, stream));
+    assert(codec_ion::write_ion_null(2, stream));
+    assert(!codec_ion::write_ion_null(15, stream));
+    var next_off: i64 = 0;
+    assert(codec_ion::read_ion_at(stream[..], 4, v, next_off) == 0 && v.type_code == 8 && v.payload_len == 3 && next_off == 8);
+    assert(codec_ion::read_ion_at(stream[..], next_off, v, next_off) == 0 && v.type_code == 2 && v.is_null && next_off == 9);
     print("E2E OK");
 }
