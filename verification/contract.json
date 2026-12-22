@@ -4,5 +4,12 @@
   "mutant": [
     "if !codec_ion_core::has_ivm(buf) {",
     "if !codec_ion_core::has_ivm(buf) && false {"
-  ]
+  ],
+  "verifiedBounds": {
+    "full": 33,
+    "prefix": 32,
+    "previousFull": 32,
+    "previousSource": "91065d719d7dd09c254d95e4c7685f274f0a6b39",
+    "preservedRowsSha256": "40dad5d2bd588985f96cd056f3b20e944ca2bbec9d727b06085f24a6224b35d9"
+  }
 }
