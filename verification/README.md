@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `91065d719d7dd09c254d95e4c7685f274f0a6b39`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `f6cefdfa731bb078323f3d081753dff675bf522c`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为Amazon Ion 二进制版本标记 (IVM 0xE0 0x01 0x00 0xEA) 与类型描述符解码，解析高 4 位类型码、低 4 位长度/空标志与边界校验。
-- [独立判据及枚举](model.k) 生成 32 个观察值，期望为真的有 6 个，为假的有 26 个。
+- [独立判据及枚举](model.k) 生成 33 个观察值，期望为真的有 7 个，为假的有 26 个。
 - 输入边界为覆盖合法/非法 IVM 头、类型码 0..15、空值标志 0x0f 与截断载荷共 32 组样本。
-- 契约文件 SHA-256 为 `98e41b5c3963dd86eba22f55576b94dc6450c00d8f7a616f8f9daab40a6da537`。
+- 契约文件 SHA-256 为 `202a80a7a2d70ac5a91e3ef25afe36619272a3d25219b2a6ba1c74098919924f`。
 
 ## 结果
 
 ```text
-states: 63 generated, 32 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=31 Evaluate=31
-VERDICT: PASS
 states: 65 generated, 33 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=32 Evaluate=32
+VERDICT: PASS
+states: 67 generated, 34 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=33 Evaluate=33
 VERDICT: PASS
 ```
 
